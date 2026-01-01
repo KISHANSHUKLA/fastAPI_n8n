@@ -1,0 +1,90 @@
+{
+  "name": "Hello Print Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "hello-print",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5261d859-55e8-4906-930d-ddacf13ba659",
+      "webhookId": "6e18217f-430c-428e-95e7-2312308816db"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "message",
+              "value": "Hello from n8n 👋"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Set Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "682a64d4-3df4-4886-b03c-fbda4b13de1f"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "394f4af4-fedc-4cbd-b14b-5bb10fde79df"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Set Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Message": {
+      "main": [
+        [
+          {
+            "node": "Respond",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c3b794b6-8d45-42d2-a8c4-bfb31afee96e",
+  "meta": {
+    "instanceId": "823b9b9c5db4516c616e313d398dc37c37779bc396ec4a2fa9a164836bd99ff0"
+  },
+  "id": "cozmEjHqVrom6SKh",
+  "tags": []
+}
